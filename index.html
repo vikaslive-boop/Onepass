@@ -97,7 +97,7 @@
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0;box-shadow:var(--shadow);margin-bottom:16px;transition:box-shadow .3s}
   .grid .card{margin-bottom:0}
   .card:hover{box-shadow:0 2px 4px rgba(74,16,32,.05),0 14px 30px -16px rgba(74,16,32,.25)}
-  .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
   .card h2{font-size:15px;margin:0;font-weight:800;letter-spacing:-.1px}
   .card .tot{font-size:12px;color:var(--sage-dk);background:var(--sage-xl);border-radius:999px;padding:3px 10px;font-weight:700;white-space:nowrap}
   .reveal{opacity:0;transform:translateY(16px)}
@@ -135,6 +135,18 @@
   @keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
   .cols .val{fill:var(--burg-dk);font-size:10px;font-weight:800;opacity:0;animation:fadeIn .4s 1s forwards}
   @keyframes fadeIn{to{opacity:1}}
+  .seg{display:inline-flex;background:var(--sage-xl);border-radius:11px;padding:3px;gap:2px}
+  .seg button{appearance:none;border:0;background:transparent;color:var(--sage-dk);font:inherit;font-size:12px;font-weight:700;padding:6px 12px;border-radius:8px;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+  .seg button:hover{color:var(--burg)}
+  .seg button[aria-pressed="true"]{background:var(--card);color:var(--burg);box-shadow:0 1px 3px rgba(74,16,32,.15)}
+  .ch-l{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .cols .tl-line{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .cols .tl-dot{fill:var(--card);stroke:var(--burg);stroke-width:2.2;opacity:0;animation:popIn .45s var(--ease) forwards;transform-box:fill-box;transform-origin:center}
+  .cols .tl-dot.cur{fill:var(--sage-dk);stroke:var(--card);stroke-width:2.5;filter:drop-shadow(0 0 6px rgba(94,107,96,.6))}
+  @keyframes popIn{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+  .cols .cross{stroke:var(--burg-lt);stroke-width:1;stroke-dasharray:3 3;opacity:0;transition:opacity .15s}
+  .cols .hdot{fill:var(--burg);stroke:#fff;stroke-width:3;opacity:0;transition:opacity .15s;filter:drop-shadow(0 2px 6px rgba(74,16,32,.45))}
+  .cols .cross.on,.cols .hdot.on{opacity:1}
   .tip{position:absolute;pointer-events:none;background:var(--burg-dk);color:var(--cream);font-size:12px;padding:8px 10px;border-radius:10px;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;z-index:3;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
   .tip.on{opacity:1;transform:none}
   .tip b{color:#fff;font-size:14px}
@@ -224,7 +236,7 @@
       <div class="kpi loading"><div class="l"><b></b>Colleges</div><div class="v" data-k="w-colleges">0</div><div class="s" id="w-colleges-s"></div></div>
       <div class="kpi loading"><div class="l"><b></b>Via BDE referral</div><div class="v" data-k="w-ref">0</div><div class="s" id="w-ref-s"></div></div>
     </div>
-    <div class="card reveal"><div class="ch"><h2>New entries per day</h2><span class="tot" id="w-days-t">…</span></div><div class="cols" id="w-days"><div class="sk tall"></div></div></div>
+    <div class="card reveal"><div class="ch"><div class="ch-l"><h2 id="w-days-h" data-base="New entries">New entries · daily</h2><span class="tot" id="w-days-t">…</span></div><div class="seg" data-for="w-days"><button data-m="day" aria-pressed="true">Daily</button><button data-m="week" aria-pressed="false">Weekly</button><button data-m="month" aria-pressed="false">Monthly</button></div></div><div class="cols" id="w-days"><div class="sk tall"></div></div></div>
     <div class="grid">
       <div class="card reveal"><div class="ch"><h2>Referrals by BDE</h2><span class="tot" id="w-bde-t">…</span></div><div id="w-bde"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
       <div class="card reveal"><div class="ch"><h2>College-wise count</h2><span class="tot" id="w-col-t">…</span></div><div id="w-col"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
@@ -244,7 +256,7 @@
       <div class="kpi loading"><div class="l"><b></b>States</div><div class="v" data-k="c-states">0</div><div class="s" id="c-states-s"></div></div>
       <div class="kpi loading"><div class="l"><b></b>BDEs</div><div class="v" data-k="c-bdes">0</div><div class="s" id="c-bdes-s"></div></div>
     </div>
-    <div class="card reveal"><div class="ch"><h2>Colleges onboarded per day</h2><span class="tot" id="c-days-t">…</span></div><div class="cols" id="c-days"><div class="sk tall"></div></div></div>
+    <div class="card reveal"><div class="ch"><div class="ch-l"><h2 id="c-days-h" data-base="Colleges onboarded">Colleges onboarded · daily</h2><span class="tot" id="c-days-t">…</span></div><div class="seg" data-for="c-days"><button data-m="day" aria-pressed="true">Daily</button><button data-m="week" aria-pressed="false">Weekly</button><button data-m="month" aria-pressed="false">Monthly</button></div></div><div class="cols" id="c-days"><div class="sk tall"></div></div></div>
     <div class="grid">
       <div class="card reveal"><div class="ch"><h2>Colleges per BDE</h2><span class="tot" id="c-bde-t">…</span></div><div id="c-bde"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
       <div class="card reveal"><div class="ch"><h2>Colleges by state</h2><span class="tot" id="c-st-t">…</span></div><div id="c-st"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
@@ -369,40 +381,87 @@ function drawHbars(id){
   }
 }
 
-const days={};
-function dayChart(id,dates){ if(!changed(id,dates.map(dayKey))) return; days[id]=dailySeries(dates); drawDays(id); }
+const tl={}; const days=tl;
+const MODE_WORD={day:"day",week:"week",month:"month"};
+function dayChart(id,dates){ if(!changed(id,dates.map(dayKey))) return; tl[id]=tl[id]||{mode:"day"}; tl[id].dates=dates; drawDays(id); }
+function weekStart(d){ const w=(d.getDay()+6)%7; return addDays(d,-w); }
+function buckets(dates,mode){
+  const t=today();
+  if(mode==="day") return dailySeries(dates,14).map(x=>({n:x.n,label:sday(x.d),long:x.d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"}),cur:dayKey(x.d)===dayKey(t)}));
+  if(mode==="week"){
+    const c=new Map(); dates.forEach(d=>{const k=dayKey(weekStart(d)); c.set(k,(c.get(k)||0)+1);});
+    const last=weekStart(new Date(Math.max(t,...dates))); let first=dates.length?weekStart(new Date(Math.min(...dates))):last; if(first>=last) first=addDays(last,-7);
+    const out=[]; for(let d=first; d<=last; d=addDays(d,7)){ const e=addDays(d,6);
+      out.push({n:c.get(dayKey(d))||0,label:sday(d),long:sday(d)+" – "+sday(e),cur:dayKey(d)===dayKey(weekStart(t))}); }
+    return out;
+  }
+  const mk=d=>d.getFullYear()*12+d.getMonth(); const c=new Map(); dates.forEach(d=>c.set(mk(d),(c.get(mk(d))||0)+1));
+  const last=mk(new Date(Math.max(t,...dates))); let first=dates.length?mk(new Date(Math.min(...dates))):last; if(first>=last) first=last-1;
+  const out=[]; for(let m=first;m<=last;m++){ const d=new Date(Math.floor(m/12),m%12,1);
+    out.push({n:c.get(m)||0,label:d.toLocaleDateString("en-IN",{month:"short"})+(d.getMonth()===0?" "+d.getFullYear():""),long:d.toLocaleDateString("en-IN",{month:"long",year:"numeric"}),cur:m===mk(t)}); }
+  return out;
+}
+function monoPath(p){
+  const n=p.length; if(n<2) return ""; if(n===2) return `M${p[0][0]},${p[0][1]}L${p[1][0]},${p[1][1]}`;
+  const m=[],t=[]; for(let i=0;i<n-1;i++) m.push((p[i+1][1]-p[i][1])/(p[i+1][0]-p[i][0]));
+  t[0]=m[0]; t[n-1]=m[n-2]; for(let i=1;i<n-1;i++) t[i]=m[i-1]*m[i]<=0?0:(m[i-1]+m[i])/2;
+  for(let i=0;i<n-1;i++){ if(m[i]===0){t[i]=0;t[i+1]=0;continue;} const a=t[i]/m[i], b=t[i+1]/m[i], s=a*a+b*b; if(s>9){const k=3/Math.sqrt(s); t[i]=k*a*m[i]; t[i+1]=k*b*m[i];} }
+  let d=`M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`;
+  for(let i=0;i<n-1;i++){ const dx=(p[i+1][0]-p[i][0])/3;
+    d+=`C${(p[i][0]+dx).toFixed(1)},${(p[i][1]+t[i]*dx).toFixed(1)} ${(p[i+1][0]-dx).toFixed(1)},${(p[i+1][1]-t[i+1]*dx).toFixed(1)} ${p[i+1][0].toFixed(1)},${p[i+1][1].toFixed(1)}`; }
+  return d;
+}
+function setMode(id,mode){ tl[id].mode=mode; document.querySelectorAll(`.seg[data-for="${id}"] button`).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===mode))); drawDays(id); }
 function drawDays(id){
-  const box=$(id), data=days[id]; if(!data) return;
+  const box=$(id), st=tl[id]; if(!st||!st.dates) return;
   if(!box.offsetParent){ box.dataset.pending=1; return; } box.dataset.pending="";
   box.replaceChildren();
-  const W=box.clientWidth||700, H=250, P={l:36,r:10,t:22,b:28};
+  const data=buckets(st.dates,st.mode), word=MODE_WORD[st.mode];
+  const title=$(id+"-h"); if(title) title.textContent=title.dataset.base+" · "+(st.mode==="day"?"daily":st.mode==="week"?"weekly":"monthly");
+  const W=box.clientWidth||700, H=270, P={l:38,r:W<520?46:70,t:30,b:30};
   const iw=W-P.l-P.r, ih=H-P.t-P.b, max=Math.max(...data.map(x=>x.n),1);
   const step=Math.max(1,Math.ceil(max/4)), top=step*Math.ceil(max/step)||1;
-  const bw=iw/data.length, gap=Math.max(1,Math.min(8,bw*.28)), w=Math.max(1,bw-gap);
+  const n=data.length, X=i=>n===1?P.l+iw/2:P.l+i*(iw/(n-1)), Y=v=>P.t+ih-(v/top)*ih;
   const svg=sv("svg",{viewBox:`0 0 ${W} ${H}`,height:H});
   const defs=sv("defs");
-  defs.innerHTML='<linearGradient id="gb-'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E2C42"/><stop offset="1" stop-color="#5A1424"/></linearGradient><linearGradient id="gs-'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A5B2A6"/><stop offset="1" stop-color="#5E6B60"/></linearGradient>';
+  defs.innerHTML=`<linearGradient id="ga-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E2C42" stop-opacity=".34"/><stop offset="1" stop-color="#8E2C42" stop-opacity="0"/></linearGradient><linearGradient id="gl-${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B8606F"/><stop offset="1" stop-color="#6E1A2C"/></linearGradient><clipPath id="cp-${id}"><rect x="0" y="0" width="0" height="${H}"><animate attributeName="width" from="0" to="${W}" dur="1.3s" fill="freeze" calcMode="spline" keySplines=".2 .8 .2 1" keyTimes="0;1"/></rect></clipPath>`;
   svg.append(defs);
-  for(let v=0; v<=top; v+=step){ const y=P.t+ih-(v/top)*ih;
+  for(let v=0; v<=top; v+=step){ const y=Y(v);
     svg.append(sv("line",{class:"gl",x1:P.l,x2:W-P.r,y1:y,y2:y}));
-    const tx=sv("text",{class:"ax",x:P.l-8,y:y+4,"text-anchor":"end"}); tx.textContent=fmt(v); svg.append(tx); }
-  const tip=el("div","tip"); const every=Math.max(1,Math.ceil(data.length/Math.max(1,Math.floor(iw/56))));
-  const tk=dayKey(today()); const showVals=w>=18;
+    const tx=sv("text",{class:"ax",x:P.l-10,y:y+4,"text-anchor":"end"}); tx.textContent=fmt(v); svg.append(tx); }
+  const pts=data.map((x,i)=>[X(i),Y(x.n)]);
+  const g=sv("g",{"clip-path":`url(#cp-${id})`});
+  if(n>1){
+    const line=monoPath(pts);
+    g.append(sv("path",{d:line+`L${pts[n-1][0]},${P.t+ih}L${pts[0][0]},${P.t+ih}Z`,fill:`url(#ga-${id})`}));
+    g.append(sv("path",{class:"tl-line",d:line,stroke:`url(#gl-${id})`}));
+  }
+  svg.append(g);
+  const avg=data.reduce((s,x)=>s+x.n,0)/Math.max(1,n);
+  if(avg>0 && n>1){ const y=Y(avg); svg.append(sv("line",{class:"avg",x1:P.l,x2:W-P.r+4,y1:y,y2:y}));
+    const at=sv("text",{class:"avgt",x:W-P.r+10,y:y+4}); const av=avg<10?avg.toFixed(1):fmt(avg); if(W<520){ at.textContent="avg "+av; } else { at.textContent="avg "+av; const t2=sv("tspan",{x:W-P.r+10,dy:13}); t2.textContent="per "+word; at.append(t2);} svg.append(at); }
+  const gap=iw/Math.max(1,n-1), showDots=gap>=9, showVals=gap>=26;
+  const every=Math.max(1,Math.ceil(n/Math.max(1,Math.floor(iw/62))));
   data.forEach((x,i)=>{
-    const h=(x.n/top)*ih, xx=P.l+i*bw+gap/2, g=sv("g",{class:"col"});
-    const r=sv("rect",{class:"b",fill:`url(#${dayKey(x.d)===tk?"gs":"gb"}-${id})`,x:xx,y:P.t+ih-h,width:w,height:Math.max(0,h),rx:Math.min(6,w/3)});
-    r.style.animationDelay=(i*Math.min(35,700/data.length))+"ms";
-    const hit=sv("rect",{class:"hit",x:P.l+i*bw,y:P.t,width:bw,height:ih,fill:"transparent"});
-    hit.addEventListener("mousemove",e=>{ tip.replaceChildren(document.createTextNode(x.d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})+(dayKey(x.d)===tk?" · today":"")), el("br"), el("b","",fmt(x.n)), document.createTextNode(" new"));
-      tip.classList.add("on"); const bx=box.getBoundingClientRect(); let left=e.clientX-bx.left+14; if(left>bx.width-150) left-=170; tip.style.left=left+"px"; tip.style.top=Math.max(0,e.clientY-bx.top-56)+"px"; });
-    hit.addEventListener("mouseleave",()=>tip.classList.remove("on"));
-    g.append(r,hit); svg.append(g);
-    if(showVals && x.n){ const tv=sv("text",{class:"val",x:xx+w/2,y:P.t+ih-h-5,"text-anchor":"middle"}); tv.textContent=x.n; tv.style.animationDelay=(0.9+i*0.02)+"s"; svg.append(tv); }
-    if(i%every===0 || i===data.length-1 && data.length-1-i>=every/2){ const tx=sv("text",{class:"ax",x:xx+w/2,y:H-8,"text-anchor":"middle"}); tx.textContent=dayKey(x.d)===tk?"Today":sday(x.d); svg.append(tx); }
+    const [cx,cy]=pts[i], delay=(0.25+1.0*(n===1?0:i/(n-1)))+"s";
+    if(showDots || x.cur || n<=2){ const c=sv("circle",{class:"tl-dot"+(x.cur?" cur":""),cx,cy,r:x.cur?5.5:(x.n?4:2.5)}); c.style.animationDelay=delay; svg.append(c); }
+    if(showVals && x.n){ const tv=sv("text",{class:"val",x:cx,y:cy-11,"text-anchor":"middle"}); tv.textContent=fmt(x.n); tv.style.animationDelay=delay; svg.append(tv); }
+    if((i%every===0 && (n-1-i)>=Math.max(1,every*0.7)) || i===n-1 || n<=2){ const tx=sv("text",{class:"ax",x:cx,y:H-8,"text-anchor":n===1?"middle":i===0?"start":i===n-1?"end":"middle"}); tx.textContent=x.cur?(st.mode==="day"?"Today":st.mode==="week"?"This week":"This month"):x.label; svg.append(tx); }
   });
-  const active=data.filter(x=>x.n).length; const avg=data.reduce((s,x)=>s+x.n,0)/Math.max(1,data.length);
-  if(avg>0 && active>1){ const y=P.t+ih-(avg/top)*ih; svg.append(sv("line",{class:"avg",x1:P.l,x2:W-P.r,y1:y,y2:y}));
-    const at=sv("text",{class:"avgt",x:W-P.r,y:y-6,"text-anchor":"end"}); at.textContent="avg "+avg.toFixed(1)+"/day"; svg.append(at); }
+  /* hover */
+  const cross=sv("line",{class:"cross",x1:0,x2:0,y1:P.t,y2:P.t+ih}); const hd=sv("circle",{class:"hdot",r:7,cx:-50,cy:-50});
+  svg.append(cross,hd);
+  const tip=el("div","tip");
+  const hit=sv("rect",{x:P.l-10,y:0,width:iw+20,height:H,fill:"transparent"});
+  hit.addEventListener("mousemove",e=>{
+    const r=svg.getBoundingClientRect(), sx=(e.clientX-r.left)*(W/r.width);
+    const i=n===1?0:Math.max(0,Math.min(n-1,Math.round((sx-P.l)/(iw/(n-1))))), x=data[i], [cx,cy]=pts[i];
+    cross.setAttribute("x1",cx); cross.setAttribute("x2",cx); cross.classList.add("on"); hd.setAttribute("cx",cx); hd.setAttribute("cy",cy); hd.classList.add("on");
+    tip.replaceChildren(document.createTextNode(x.long+(x.cur?(st.mode==="day"?" · today":st.mode==="week"?" · this week":" · this month"):"")), el("br"), el("b","",fmt(x.n)), document.createTextNode(" new"));
+    tip.classList.add("on"); const px=cx*r.width/W; let left=px+14; if(left>r.width-170) left=px-14-tip.offsetWidth; tip.style.left=left+"px"; tip.style.top=Math.max(0,cy*r.height/H-58)+"px";
+  });
+  hit.addEventListener("mouseleave",()=>{tip.classList.remove("on"); cross.classList.remove("on"); hd.classList.remove("on");});
+  svg.append(hit);
   box.append(svg,tip);
 }
 let rz; window.addEventListener("resize",()=>{clearTimeout(rz); rz=setTimeout(()=>Object.keys(days).forEach(drawDays),150);});
@@ -516,6 +575,8 @@ function newToast(name,total,word,one,many,tail=""){
   if(prev[name]!=null && total>prev[name]){ const d=total-prev[name]; toast(d+" "+word+(d===1?one:many)+tail); }
   prev[name]=total;
 }
+
+document.querySelectorAll(".seg[data-for]").forEach(sg=>sg.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ if(tl[sg.dataset.for]) setMode(sg.dataset.for,b.dataset.m); })));
 
 /* ================= tabs ================= */
 function moveInd(){ const a=document.querySelector('.tab[aria-selected="true"]'), ind=$("tab-ind"); ind.style.width=a.offsetWidth+"px"; ind.style.transform=`translateX(${a.offsetLeft-4}px)`; }
